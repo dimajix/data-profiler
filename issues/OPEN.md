@@ -16,9 +16,3 @@ issue files by `issues/generate.sh`, like [INDEX.md](INDEX.md) - never edit it b
 | No. | Status | Priority | Type | Issue |
 |---|---|---|---|---|
 | [38](38-a-data-model-derived-from-the-profile-epic.md) | open | high | epic | The profile describes the tables as they are, but nothing derives from it a data model that fits the processes of the business: the tables renamed, split into the entities they hold, with their keys and the references between them. |
-
-## Low priority
-
-| No. | Status | Priority | Type | Issue |
-|---|---|---|---|---|
-| [70](70-the-reference-of-a-column-at-the-column-in-the-report.md) | open | low | feature | The report shows which table and key a column refers to only in the table of references below the columns, so that a person reading a column has to look it up there to see that it is a foreign key and what it refers to. |

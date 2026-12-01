@@ -28,6 +28,10 @@
 <td class="number">{{ coverage(reference) }}</td>
 <td>{{ "given" if reference.given else "–" }}</td>
 {%- endmacro %}
+{#- What `reference` refers to: the table and its column of the key, by their original names. #}
+{% macro refers(reference) -%}
+refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span>
+{%- endmacro %}
 {#- A box of a diagram. #}
 {% macro box(drawn) -%}
 <rect x="{{ drawn.x }}" y="{{ drawn.y }}" width="{{ drawn.width }}" height="{{ drawn.height }}" rx="4"/>
@@ -101,7 +105,11 @@
           {%- if column.excluded %} <span class="excluded-mark">(excluded)</span>{% endif %}
           {{- read(column) -}}
         </td>
-        <td class="description">{{ column.description or "–" }}</td>
+        <td class="description">
+          {{- column.description or "–" }}
+          {%- set reference = table.reference(column.name) %}
+          {%- if reference %}<span class="refers">{{ refers(reference) }}</span>{% endif -%}
+        </td>
         <td class="type">
           {{ column.type }}
           {%- if column.list_separator %}, list of values by {{ column.list_separator }}
@@ -276,7 +284,7 @@
   {% set reference = table.reference(dependency.determinants[0]) %}
   <p class="dependency">
     Determines: <span class="original">{{ dependency.determinants | join(" ⇔ ") }}</span>
-    {%- if reference %} (refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span>){% endif %}
+    {%- if reference %} ({{ refers(reference) }}){% endif %}
     {%- if dependency.dependents %} → <span class="original">{{ dependency.dependents | join(", ") }}</span>{% endif %}
     ({{ "{:.0%}".format(dependency.strictness) }})
   </p>

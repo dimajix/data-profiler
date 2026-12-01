@@ -1,6 +1,6 @@
 # 70 — The reference of a column at the column in the report
 
-**Status:** open
+**Status:** done
 **Type:** feature
 **Priority:** low
 **Area:** Export
@@ -41,3 +41,7 @@ this one, stay in the table below the columns, as they are.
 ## History
 
 - **2026-12-01** — Opened at the request of the maintainer.
+- **2026-12-01** — Done, as proposed: a line of its own in the cell of the description,
+  `refers to <table>.<key>`, styled as the reading of a name is; one macro of the template writes it
+  there and in the column dependencies. The module docs of `report` and `docs/ARCHITECTURE.md` say
+  so.
