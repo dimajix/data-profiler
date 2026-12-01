@@ -391,20 +391,21 @@ from the profile.
     renders it as its report: what the database and each table hold, its keys, its references and
     reference candidates and the references to it, with a diagram of the tables connected to it, its
     column groups and column dependencies, the harmonized names and readings of the tables and
-    columns, the descriptions of the columns, the columns excluded from the target data model marked
-    as such, the entities of a table by the share of their rows each column is filled in, with the
-    names and descriptions given of them, and the concepts proposed told apart from those given. The
-    template `odcs` writes it as a data contract of ODCS, a draft of what the project gives of it -
-    its identifier, version, name, domain and tenant -, the description of the database given as its
-    purpose, and the server of the environment: an inventory of what was observed, which experts are
-    to make binding, each table and column under its original name, its harmonized name as its
-    business name, with its types, and what holds of every row of the profile as a rule - a column
-    of no nulls is required, and of none of the sentinels given of it that were not found, a key is
-    unique, the values of an enumeration and the lengths and the range of the values are their
-    bounds, a semantic type every value matches gives its pattern, each taking the sentinels found
-    as values -, the sentinels found named as such, the columns excluded named so, the references as
-    relationships; nothing counted, no number of rows, no share, no coverage, and no sentinel of the
-    tool that was neither given nor found.
+    columns, the descriptions of the columns, each with the key its column refers to, where it
+    refers to one, the columns excluded from the target data model marked as such, the entities of a
+    table by the share of their rows each column is filled in, with the names and descriptions given
+    of them, and the concepts proposed told apart from those given. The template `odcs` writes it as
+    a data contract of ODCS, a draft of what the project gives of it - its identifier, version,
+    name, domain and tenant -, the description of the database given as its purpose, and the server
+    of the environment: an inventory of what was observed, which experts are to make binding, each
+    table and column under its original name, its harmonized name as its business name, with its
+    types, and what holds of every row of the profile as a rule - a column of no nulls is required,
+    and of none of the sentinels given of it that were not found, a key is unique, the values of an
+    enumeration and the lengths and the range of the values are their bounds, a semantic type every
+    value matches gives its pattern, each taking the sentinels found as values -, the sentinels
+    found named as such, the columns excluded named so, the references as relationships; nothing
+    counted, no number of rows, no share, no coverage, and no sentinel of the tool that was neither
+    given nor found.
 
 ## Principles
 

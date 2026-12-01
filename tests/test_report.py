@@ -296,6 +296,32 @@ def test_a_report_shows_the_references_of_a_table_its_candidates_and_those_to_it
     assert page.count("<caption>Referred to by</caption>") == 2, "cust, and empty, referred to"
 
 
+def test_a_column_that_refers_shows_the_key_it_refers_to_below_its_description() -> None:
+    (table, empty) = _PROFILE.tables
+    described = replace(table.columns[1], description="Where mail reaches the customer.")
+    related = replace(
+        table,
+        columns=(table.columns[0], described, *table.columns[2:]),
+        references=(
+            Reference("eml_adr", "empty", "x", 1.0),
+            Reference("tel_no", "cust", "eml_adr", None),
+        ),
+        reference_candidates=(Reference("cust_nm", "empty", "x", 0.96),),
+    )
+    page = _page(profile=replace(_PROFILE, tables=(related, empty)))
+    assert (
+        '<td class="description">Where mail reaches the customer.<span class="refers">refers to'
+        ' <span class="original">empty.x</span></span></td>'
+    ) in page, "below the description"
+    assert (
+        '<td class="description">\u2013<span class="refers">refers to'
+        ' <span class="original">cust.eml_adr</span></span></td>'
+    ) in page, "below the dash of no description, to its own table as to another"
+    assert page.count('<span class="refers">') == 2, (
+        "not of a column of reference candidates alone, nor of one of none"
+    )
+
+
 def _figures(*tables: Table) -> list[str]:
     """The diagrams of a report of `tables`, as they appear in it."""
     profile = replace(_PROFILE, tables=tables)
