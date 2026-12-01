@@ -17,12 +17,14 @@ without, so that the contract holds of the rows it was observed of; but nothing 
 number of rows, no share of nulls, no coverage of a reference. The sentinels found of a column are
 named as such, in its custom property `sentinels`, so that the experts see which of its values to
 forbid; the sentinels of the tool, neither given nor found, are in the contract nowhere, as they are
-what the tool looks for, and say nothing of a column. The references are relationships of the
-columns to their keys, but those of a column of lists, which refers by the values of its lists; the
-reference candidates, of which none is preferred, the column groups, the column dependencies and the
-entities are left out. A column of lists is written as one of its texts. What the profile withholds
-of a column of a sensitivity - its range and its values - the contract does not hold either: it
-holds what the profile holds, and nothing of the workspace.
+what the tool looks for, and say nothing of a column. A column the overrides exclude from the target
+data model keeps its property and its rules, as the contract describes the source, and is named as
+excluded in its custom property `excluded`. The references are relationships of the columns to their
+keys, but those of a column of lists, which refers by the values of its lists; the reference
+candidates, of which none is preferred, the column groups, the column dependencies and the entities
+are left out. A column of lists is written as one of its texts. What the profile withholds of a
+column of a sensitivity - its range and its values - the contract does not hold either: it holds
+what the profile holds, and nothing of the workspace.
 """
 
 import math
@@ -53,8 +55,9 @@ _STATUS: Final = "draft"
 _NUMBERS: Final = ("integer", "number")
 _RANGED: Final = (*_NUMBERS, "date", "timestamp", "time")
 
-# What the custom property `sentinels` of a column is, for the experts who read the contract.
+# What the custom properties of a column are, for the experts who read the contract.
 _SENTINELS: Final = "Values found that stand for no value, taken as values by the rules."
+_EXCLUDED: Final = "To be left out of the target data model, though a column of the source."
 
 # A whole number, as a value of the profile writes it.
 _WHOLE: Final = re.compile(r"[+-]?[0-9]+")
@@ -152,7 +155,8 @@ class Contract(Template):
         The sentinels found of it, which the rules take as values, are named as such, in its
         custom property `sentinels`, as the profile holds them: as texts, as they are compared and
         as the rule of the sentinels given writes them - a sentinel of a moment is its day -, not
-        as values of the logical type, as an enumeration writes them.
+        as values of the logical type, as an enumeration writes them. A column the overrides
+        exclude from the target data model is named so in its custom property `excluded`.
         """
         logical = self._dialect.logical_type(column.type)
         document: _Document = {
@@ -179,11 +183,14 @@ class Contract(Template):
         quality = [*self._missing(column), *self._invalid(column)]
         if quality:
             document["quality"] = quality
+        custom: list[_Document] = []
         if column.statistics.sentinels:
             found = [value.value for value in column.statistics.sentinels]
-            document["customProperties"] = [
-                {"property": "sentinels", "value": found, "description": _SENTINELS}
-            ]
+            custom.append({"property": "sentinels", "value": found, "description": _SENTINELS})
+        if column.excluded:
+            custom.append({"property": "excluded", "value": True, "description": _EXCLUDED})
+        if custom:
+            document["customProperties"] = custom
         return document
 
     def _options(self, column: Column, logical: str | None) -> _Document:

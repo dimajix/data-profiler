@@ -380,6 +380,14 @@ def test_the_names_and_descriptions_of_the_overrides_are_taken_as_given() -> Non
     assert given.laid_over(table) == table, "not by a scan"
 
 
+def test_a_column_given_as_excluded_is_marked_so_laid_over() -> None:
+    (table,) = _PROFILE.tables
+    given = TableOverride(columns={"frst_nm": ColumnOverride(excluded=True)})
+    (laid,) = Overrides(tables={"cntct": given}).laid_over(_PROFILE).tables
+    assert [column.excluded for column in laid.columns] == [True, False]
+    assert given.laid_over(table) == table, "not by a scan"
+
+
 def test_a_word_proposed_of_the_pieces_of_a_word_given_is_that_word() -> None:
     profile = replace(_PROFILE, glossary={"b_2_b": Concept(("bb",))})
     laid = Overrides(glossary={"b2b": Concept()}).laid_over(profile)

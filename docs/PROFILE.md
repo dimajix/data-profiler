@@ -29,12 +29,13 @@ of such a column, its range and the values of its enumeration are none in the pr
 and the values of the enumeration of the values of its lists, and the samples stay in the workspace;
 its sentinels are no values of it, and are there whatever its sensitivity.
 
-**Nothing given by hand.** The overrides fill no field. The names given, and the descriptions given
-of the database, its tables and its entities, are laid over the profile by the stages that read it,
-and never written to it; their fields are none in a profile written. A description given of a column
-is laid over the same way, in place of the one proposed, which the profile keeps. What `scan` takes
-of them - the marks, the sentinels, the enumerations, the separators of lists of the columns, the
-primary keys and the discriminators - it writes as what the table was counted with.
+**Nothing given by hand.** The overrides fill no field. The names given, the descriptions given of
+the database, its tables and its entities, and the columns excluded from the target data model are
+laid over the profile by the stages that read it, and never written to it; their fields are none, or
+false, in a profile written. A description given of a column is laid over the same way, in place of
+the one proposed, which the profile keeps. What `scan` takes of them - the marks, the sentinels, the
+enumerations, the separators of lists of the columns, the primary keys and the discriminators - it
+writes as what the table was counted with.
 
 ## Which stage fills what
 
@@ -189,7 +190,7 @@ description names, each with its value; a list of classes as a list of maps.
 <!-- begin reference: profile.yml -->
 ### `profile.yml`
 
-The document begins with `format: "14.7"`, its version.
+The document begins with `format: "14.8"`, its version.
 
 What `profile.yml` holds: the profile but its tables, whose matches name its types.
 
@@ -242,7 +243,7 @@ type of the tool.
 <!-- begin reference: tables/<table>.yml -->
 ### `tables/<table>.yml`
 
-The document begins with `format: "14.7"`, its version.
+The document begins with `format: "14.8"`, its version.
 
 A table of the schema, under its original name, and what was found about it.
 
@@ -285,6 +286,7 @@ A column of a table, under its original name and type, and what was found about 
 | `reading` | list of text | absent | The reading of its name: the word of the concept each of its terms stands for, at its place, the digits of a term of digits; None where it is not read. |
 | `description` | text | absent | What the column holds, in English, for a person who knows the business but not the database; None where it is not described. |
 | `name_given` | text | absent | The harmonized name given by hand, by an override, in place of the one composed from its reading; None where none is given, and in a profile written. |
+| `excluded` | boolean | `false` | Whether it is to be left out of the target data model, given by hand, by an override; False where it is not given, and in a profile written. |
 
 #### PrimaryKey
 

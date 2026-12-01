@@ -1,6 +1,6 @@
 # 69 — Columns excluded from the target model
 
-**Status:** open
+**Status:** done
 **Type:** feature
 **Priority:** medium
 **Area:** Export
@@ -81,3 +81,12 @@ profile, where the model can take it from once there is one.
 - **2026-12-01** — Opened on the maintainer's request: columns redundant in the source system are
   to be marked in the overrides as excluded from the target data model, still profiled as before
   and listed in the exports, marked there - in the report by the background of the column.
+- **2026-12-01** — Done, as the maintainer decided both points as recommended: the background of a
+  column excluded prevails over the marks of a sensitivity, of no information and of one value, its
+  sensitivity, no information or one value still said in words in the cell of the range; and
+  columns only. `ColumnOverride.excluded` is laid over as `Column.excluded` by
+  `TableOverride.described_laid_over`, never written to the profile; the overrides are of the format
+  7.9, the profile of 14.8. The report marks the column by the class `excluded` and "(excluded)"
+  after its harmonized name, which `Glossary.collisions` leaves out; the contract names it in the
+  custom property `excluded`, after the custom property `sentinels`, its property and rules as
+  before. The example project excludes `ord.cust_nm`, which `cust_id` determines.

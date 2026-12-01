@@ -301,12 +301,12 @@ from the profile.
     and the description of a table or column, the sensitivity and the sentinels of a column and
     whether it is an enumeration, the separator of lists of a table or column, or none, the primary
     key of a table, the reference of a column, or none, a column that determines no other, whatever
-    is found, and the discriminator of a table, with the values, the name and the description of its
-    entities, or none. What it gives is taken as given by the stage whose work it is, and counts
-    once that stage runs again. A name given comes before the one composed from the reading, so that
-    it resolves a collision of harmonized names, and a concept given before the one proposed of its
-    word. Which stage takes what, when it counts, and what is refused,
-    [PROJECT.md](PROJECT.md#the-overrides-overridesyml-and-overrides) says.
+    is found, a column excluded from the target data model, and the discriminator of a table, with
+    the values, the name and the description of its entities, or none. What it gives is taken as
+    given by the stage whose work it is, and counts once that stage runs again. A name given comes
+    before the one composed from the reading, so that it resolves a collision of harmonized names,
+    and a concept given before the one proposed of its word. Which stage takes what, when it counts,
+    and what is refused, [PROJECT.md](PROJECT.md#the-overrides-overridesyml-and-overrides) says.
 *   **Workspace** - the directory of samples and intermediate results; it may hold sensitive
     values, and keeps itself out of version control.
 
@@ -391,19 +391,20 @@ from the profile.
     renders it as its report: what the database and each table hold, its keys, its references and
     reference candidates and the references to it, with a diagram of the tables connected to it, its
     column groups and column dependencies, the harmonized names and readings of the tables and
-    columns, the descriptions of the columns, the entities of a table by the share of their rows
-    each column is filled in, with the names and descriptions given of them, and the concepts
-    proposed told apart from those given. The template `odcs` writes it as a data contract of ODCS,
-    a draft of what the project gives of it - its identifier, version, name, domain and tenant -,
-    the description of the database given as its purpose, and the server of the environment: an
-    inventory of what was observed, which experts are to make binding, each table and column under
-    its original name, its harmonized name as its business name, with its types, and what holds of
-    every row of the profile as a rule - a column of no nulls is required, and of none of the
-    sentinels given of it that were not found, a key is unique, the values of an enumeration and
-    the lengths and the range of the values are their bounds, a semantic type every value matches
-    gives its pattern, each taking the sentinels found as values -, the sentinels found named as
-    such, the references as relationships; nothing counted, no number of rows, no share, no
-    coverage, and no sentinel of the tool that was neither given nor found.
+    columns, the descriptions of the columns, the columns excluded from the target data model marked
+    as such, the entities of a table by the share of their rows each column is filled in, with the
+    names and descriptions given of them, and the concepts proposed told apart from those given. The
+    template `odcs` writes it as a data contract of ODCS, a draft of what the project gives of it -
+    its identifier, version, name, domain and tenant -, the description of the database given as its
+    purpose, and the server of the environment: an inventory of what was observed, which experts are
+    to make binding, each table and column under its original name, its harmonized name as its
+    business name, with its types, and what holds of every row of the profile as a rule - a column
+    of no nulls is required, and of none of the sentinels given of it that were not found, a key is
+    unique, the values of an enumeration and the lengths and the range of the values are their
+    bounds, a semantic type every value matches gives its pattern, each taking the sentinels found
+    as values -, the sentinels found named as such, the columns excluded named so, the references as
+    relationships; nothing counted, no number of rows, no share, no coverage, and no sentinel of the
+    tool that was neither given nor found.
 
 ## Principles
 
@@ -455,7 +456,7 @@ The design repeats a few decisions; new code follows them.
     table, under whichever of its terms it is written; a name of no reading has none. Where
     two columns of a table come to the same name, the report shows it, rather than one name taking
     the place of the other. An override gives a name in place of the composed one, which resolves a
-    collision.
+    collision; a column excluded from the target data model takes part in none.
 *   **The stages share nothing but the profile and the workspace**, besides the overrides, which a
     person keeps and `adopt` writes only as a person answers. Each stage can be run again on its
     own: `describe` with another model without querying the database, `export` without either.
