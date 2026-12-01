@@ -611,6 +611,8 @@ glossary:
   iban: {}
 tables:
   cust:
+    # Named by hand, in place of the name composed from its reading.
+    name: customer
     columns:
       # The names of persons, which no detector recognises.
       cust_nm: {sensitivity: personal}
@@ -635,6 +637,7 @@ tables:
       # Postal codes of a delivery: empty where none is given; zeros, where a system writes them.
       dlvr_pst_cd: {sentinels: ["", "00000"]}
   ord_itm:
+    name: order_item
     description: The positions of an order, one product each, with its quantity and price.
     # The order and the position, in place of the identifier chosen.
     primary_key: [ord_id, pos_no]
