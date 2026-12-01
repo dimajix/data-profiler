@@ -98,6 +98,7 @@ given whole in one file.
 | the reading of a name | `describe` and `export` | once `describe` has split the name, as a reading agrees with the terms of its name |
 | the harmonized name of a table or column | `export` | at once; it comes before the name composed from the reading, and so resolves a collision of two names |
 | the description of the database, a table or a column | `describe`, which shows the first two to the language model with every question of them and asks for no column described, and `export` | at once |
+| a column excluded from the target data model, `excluded: true` | `export`, which shows it marked as excluded, with all that was found of it | at once; it takes part in no collision of harmonized names |
 
 A scan resumed counts again the tables the overrides now give otherwise: the marks, the sentinels or
 the enumerations of their columns, a column that determines none, their primary keys or their
@@ -105,10 +106,11 @@ discriminators, the separators of lists of their columns, and those whose column
 none are of another separator than now given; a table of no lists cannot tell, and is counted with a
 separator given anew in the next run. A column has the marks the overrides give it and no others.
 What the stages that read the profile lay over it - concepts, readings, names, descriptions, the
-names and descriptions of entities - is never written to it, so that the profile holds a reading
-only as `describe` read it; what `scan` and `relate` take - marks, sentinels, enumerations, primary
-keys, discriminators and the values of their entities, separators of lists, references - the profile
-holds as given, so that the stages can tell where it was counted or related otherwise.
+columns excluded, the names and descriptions of entities - is never written to it, so that the
+profile holds a reading only as `describe` read it; what `scan` and `relate` take - marks,
+sentinels, enumerations, primary keys, discriminators and the values of their entities, separators
+of lists, references - the profile holds as given, so that the stages can tell where it was counted
+or related otherwise.
 
 **A concept given comes before those proposed.** It takes the place of the concept proposed of its
 word, keeping only the abbreviations proposed beside those given; the terms it is written as - its
@@ -461,6 +463,22 @@ tables:
         description: The identifier of the contact person a customer is reached through.
 ```
 
+### Exclude a column from the target data model
+
+A column redundant in the source system - one that holds what another holds already - is not to be
+taken over into the target data model, but left out of it deliberately. It is profiled as any other,
+and shown in the exports with all that was found of it, marked as excluded: the report on a
+background of its own, `(excluded)` after its harmonized name, which takes part in no collision; the
+data contract in the custom property `excluded` of the column, its rules as before.
+
+```yaml overrides.yml
+tables:
+  ord:
+    columns:
+      # The name of the customer of an order, which the customer holds already.
+      cust_nm: {excluded: true}
+```
+
 ### Give the primary key of a table
 
 Of the keys found, the tool chooses the one of the fewest columns, then of the types a database
@@ -574,7 +592,7 @@ environments:
 ```yaml
 # What is given by hand of the profiles of the example project, the same for all its environments;
 # docs/PROJECT.md describes each kind of override, and when it counts.
-format: "7.4"
+format: "7.9"
 # What the database holds: the language model is shown it with every question.
 description: >-
   The CRM of a wholesaler of office supplies: its customers, mostly companies, their contacts and
@@ -634,6 +652,9 @@ tables:
     columns:
       # The customer of an order, one of several candidates, as for cust_ap_id.
       cust_id: {reference: {table: cust, column: cust_id}}
+      # The name of the customer of an order, which the customer holds already: left out of the
+      # target data model.
+      cust_nm: {excluded: true}
       # Postal codes of a delivery: empty where none is given; zeros, where a system writes them.
       dlvr_pst_cd: {sentinels: ["", "00000"]}
   ord_itm:
@@ -728,7 +749,7 @@ What a project gives of its data contract, which the database does not tell.
 <!-- begin reference: overrides.yml -->
 ### `overrides.yml`
 
-The document begins with `format: "7.8"`, its version.
+The document begins with `format: "7.9"`, its version.
 
 What is given by hand of a profile: concepts, names, descriptions, columns, discriminators.
 
@@ -779,6 +800,7 @@ What is given by hand of a column.
 | `description` | text | absent | What it holds, in place of the description proposed, or None where it is not given. |
 | `reference` | [ReferenceOverride](#referenceoverride) or `false` | absent | The key it refers to, or False where it refers to none, whatever is found; None where it is not given. |
 | `determines` | `false` | absent | False where it determines no other column, whatever is found; None where it is not given. |
+| `excluded` | boolean | `false` | True where it is to be left out of the target data model - redundant in the source system -, though profiled and exported as any other column, marked as excluded. |
 
 #### DiscriminatorOverride
 

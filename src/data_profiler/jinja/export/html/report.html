@@ -86,15 +86,21 @@
     {% set no_information = table.rows and filled == 0 %}
     {#- Of one value: filled in every row, by one value; of a table of more than one row. #}
     {% set one_value = table.rows > 1 and filled == table.rows and statistics.distinct == 1 %}
-    {#- One body for each column, so that its mark covers all of its rows. #}
+    {#- One body for each column, so that its mark covers all of its rows; excluded by a decision,
+        before what is found. #}
     <tbody
-      {%- if column.sensitive %} class="sensitive"
+      {%- if column.excluded %} class="excluded"
+      {%- elif column.sensitive %} class="sensitive"
       {%- elif no_information %} class="no-information"
       {%- elif one_value %} class="one-value"
       {%- endif %}>
       <tr>
         <td class="original">{{ column.name }}</td>
-        <td>{{ harmonized(column) or "–" }}{{ read(column) }}</td>
+        <td>
+          {{- harmonized(column) or "–" }}
+          {%- if column.excluded %} <span class="excluded-mark">(excluded)</span>{% endif %}
+          {{- read(column) -}}
+        </td>
         <td class="description">{{ column.description or "–" }}</td>
         <td class="type">
           {{ column.type }}

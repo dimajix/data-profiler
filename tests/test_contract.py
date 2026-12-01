@@ -206,6 +206,22 @@ def test_the_sentinels_found_of_a_column_are_named_as_such() -> None:
     assert "customProperties" not in _property(contract, "nr"), "none found"
 
 
+def test_a_column_excluded_keeps_its_rules_and_is_named_as_excluded() -> None:
+    found = (Value("", 40),)
+    code = _column("cd", statistics=Statistics(0, 2, sentinels=found))
+    overrides = Overrides(
+        tables={"ord": TableOverride(columns={"cd": ColumnOverride(excluded=True)})}
+    )
+    contract = _contract(_profile(code, _column("nr")), overrides)
+    excluded = _property(contract, "cd")
+    sentinels, named = excluded["customProperties"]
+    assert sentinels["property"] == "sentinels", "the sentinels found first"
+    assert (named["property"], named["value"]) == ("excluded", True)
+    assert named["description"]
+    assert excluded["required"] is True, "its rules as before"
+    assert "customProperties" not in _property(contract, "nr"), "not excluded"
+
+
 def test_the_keys_of_a_table_are_unique_and_its_primary_key_named_by_its_positions() -> None:
     profile = _profile(
         _column("ord_id", "bigint"),

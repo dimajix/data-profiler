@@ -684,6 +684,27 @@ def test_a_name_given_comes_before_the_harmonized_name_and_resolves_a_collision(
     assert "Same harmonized name" not in page
 
 
+def test_a_column_excluded_is_marked_before_its_sensitivity_and_of_no_collision() -> None:
+    given = {
+        "tel_no": ColumnOverride(excluded=True),
+        "cust_nm": ColumnOverride(sensitivity=Sensitivity.PERSONAL, excluded=True),
+    }
+    page = _page(_overrides(given))
+    assert page.count('<tbody class="excluded">') == 2, "the sensitive one as well"
+    assert page.count('<tbody class="sensitive">') == 1, "eml_adr alone, not excluded"
+    assert 'telephone_number <span class="excluded-mark">(excluded)</span><span' in page
+    assert "personal (marked)" in page, "its sensitivity still said in words"
+    assert "Same harmonized name" not in page
+
+
+def test_a_column_excluded_of_no_information_is_marked_as_excluded_said_so_in_words() -> None:
+    profile = _with_first(statistics=_FILLED_IN_NONE)
+    page = _page(_overrides({"cust_typ_cd": ColumnOverride(excluded=True)}), profile)
+    assert page.count('<tbody class="excluded">') == 1
+    assert 'class="no-information"' not in page
+    assert '<td class="value"> no information </td>' in page, "its reason still said in words"
+
+
 def test_a_report_shows_the_harmonized_names_two_columns_share() -> None:
     shared = '<span class="original">ap_tel_no, tel_no</span>'
     assert f"Same harmonized name: telephone_number \u2013 {shared}" in _page()

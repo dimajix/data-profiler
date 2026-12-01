@@ -361,16 +361,19 @@ class Glossary:
     def collisions(self, table: Table) -> dict[str, tuple[str, ...]]:
         """Each harmonized name of two columns of `table` or more, with their original names.
 
+        A column excluded from the target data model takes part in none: it is not to be in the
+        model, where its name would collide.
+
         Args:
             table: The table, its columns with the terms and readings of their names.
 
         Returns:
-            Each harmonized name that two columns or more have, in the order of the table, with
-            the names of those columns, in their order.
+            Each harmonized name that two columns or more not excluded have, in the order of the
+            table, with the names of those columns, in their order.
         """
         found: dict[str, list[str]] = {}
         for column in table.columns:
             name = self.harmonized(column)
-            if name is not None:
+            if name is not None and not column.excluded:
                 found.setdefault(name, []).append(column.name)
         return {name: tuple(columns) for name, columns in found.items() if len(columns) > 1}

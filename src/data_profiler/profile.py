@@ -51,7 +51,7 @@ from data_profiler.files import is_file_name
 
 _logger = logging.getLogger(__name__)
 
-VERSION: Final = Version(14, 7)
+VERSION: Final = Version(14, 8)
 """The version of the formats of both files of a profile, raised as `documents` says.
 
 A change to the files the classes below are written to is incompatible as well. A profile of
@@ -364,6 +364,8 @@ class Column:
             not the database; None where it is not described.
         name_given: The harmonized name given by hand, by an override, in place of the one composed
             from its reading; None where none is given, and in a profile written.
+        excluded: Whether it is to be left out of the target data model, given by hand, by an
+            override; False where it is not given, and in a profile written.
     """
 
     name: str
@@ -381,6 +383,7 @@ class Column:
     reading: tuple[str, ...] | None = None
     description: str | None = None
     name_given: str | None = None
+    excluded: bool = False
 
     @property
     def left_aside(self) -> frozenset[str]:

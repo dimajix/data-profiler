@@ -336,6 +336,13 @@ def test_columns_of_the_same_harmonized_name_are_a_collision() -> None:
     assert glossary.collisions(table) == {"status": ("ap_sts", "st")}, "id has no name"
 
 
+def test_a_column_excluded_from_the_target_data_model_is_of_no_collision() -> None:
+    glossary = Glossary({"status": Concept(("sts", "st"))})
+    columns = (_named(("sts", "status")), replace(_named(("st", "status")), excluded=True))
+    table = Table(name="t", rows=1, columns=columns)
+    assert glossary.collisions(table) == {}
+
+
 def test_a_name_in_snake_case_is_cut_as_a_name_is_but_not_at_digits() -> None:
     assert [
         snake_case(name) for name in ("Contact Person", "custCrtDt", "Address2", "B2B", "--")

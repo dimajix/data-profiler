@@ -9,6 +9,7 @@
     --sensitive: #fbeaea;
     --no-information: #ebebeb;
     --one-value: #f4f1ea;
+    --excluded: #e6edf7;
     --accent: #8a1c1c;
 }
 
@@ -97,6 +98,14 @@ th {
 
 .one-value {
     background: var(--one-value);
+}
+
+.excluded {
+    background: var(--excluded);
+}
+
+.excluded-mark {
+    color: var(--muted);
 }
 
 .sensitivity {
