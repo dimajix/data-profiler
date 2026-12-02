@@ -32,6 +32,10 @@
 {% macro refers(reference) -%}
 refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span>
 {%- endmacro %}
+{#- The classes of `note`: those of a note, and of its kind. #}
+{% macro noted(note) -%}
+note {{ note.kind.name | lower }}
+{%- endmacro %}
 {#- A box of a diagram. #}
 {% macro box(drawn) -%}
 <rect x="{{ drawn.x }}" y="{{ drawn.y }}" width="{{ drawn.width }}" height="{{ drawn.height }}" rx="4"/>
@@ -57,6 +61,7 @@ refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span
     {{ "{:,}".format(sensitive_count) }} columns sensitive
   </p>
   <nav>
+    {% if open_points %}<a href="#open-points">Open points</a> ·{% endif %}
     {% for table in profile.tables %}
     <a href="#table-{{ table.name }}">{{ table.name }}</a> ·
     {% endfor %}
@@ -65,6 +70,22 @@ refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span
 </header>
 
 <main>
+{% if open_points %}
+<section id="open-points">
+  <h2>Open points</h2>
+  <ul class="open-points">
+    {% for table, column, note in open_points %}
+    <li class="{{ noted(note) }}">
+      <a class="original" href="#column-{{ table.name }}-{{ column.name }}">
+        {{- table.name }}.{{ column.name -}}
+      </a>
+      {{ note.text }}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% for table in profile.tables %}
 <section id="table-{{ table.name }}">
   <h2>
@@ -91,14 +112,14 @@ refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span
     {#- Of one value: filled in every row, by one value; of a table of more than one row. #}
     {% set one_value = table.rows > 1 and filled == table.rows and statistics.distinct == 1 %}
     {#- One body for each column, so that its mark covers all of its rows; excluded by a decision,
-        before what is found. #}
+        before what is found. Its first row is what the open points link to. #}
     <tbody
       {%- if column.excluded %} class="excluded"
       {%- elif column.sensitive %} class="sensitive"
       {%- elif no_information %} class="no-information"
       {%- elif one_value %} class="one-value"
       {%- endif %}>
-      <tr>
+      <tr id="column-{{ table.name }}-{{ column.name }}">
         <td class="original">{{ column.name }}</td>
         <td>
           {{- harmonized(column) or "–" }}
@@ -110,7 +131,7 @@ refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span
           {%- set reference = table.reference(column.name) %}
           {%- if reference %}<span class="refers">{{ refers(reference) }}</span>{% endif %}
           {%- for note in column.notes -%}
-          <p class="note {{ note.kind.name | lower }}">{{ note.text }}</p>
+          <p class="{{ noted(note) }}">{{ note.text }}</p>
           {%- endfor -%}
         </td>
         <td class="type">

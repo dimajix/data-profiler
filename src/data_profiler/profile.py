@@ -199,9 +199,14 @@ class NoteKind(Enum):
     IMPORTANT = "(!)"
     """An important remark."""
     QUESTION = "(?)"
-    """A question open, to be cleared."""
+    """A question, to be cleared."""
     CLEARED = "(/)"
     """A remark or a question cleared."""
+
+    @property
+    def open(self) -> bool:
+        """Whether a note of the kind is an open point: an important remark or a question."""
+        return self in (NoteKind.IMPORTANT, NoteKind.QUESTION)
 
 
 @dataclass(frozen=True)

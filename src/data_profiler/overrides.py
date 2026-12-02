@@ -122,8 +122,9 @@ class ColumnOverride:
         excluded: True where it is to be left out of the target data model - redundant in the
             source system -, though profiled and exported as any other column, marked as excluded.
         notes: Findings or questions to be cleared with the team of its system, each a text that
-            begins with the prefix of its kind - `(!)` important, `(?)` an open question, `(/)`
-            cleared - or is a remark, of none; shown by the report at its description.
+            begins with the prefix of its kind - `(!)` important, `(?)` a question, `(/)` cleared -
+            or is a remark, of none; shown by the report at its description, the open points - the
+            important and the questions - once more at its top.
     """
 
     sensitivity: Sensitivity | None = None

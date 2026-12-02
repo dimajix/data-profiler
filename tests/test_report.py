@@ -340,6 +340,50 @@ def test_the_notes_of_a_column_follow_its_description_each_of_its_kind() -> None
     assert page.count('<p class="note') == 4, "of no other column"
 
 
+def test_the_open_points_are_listed_first_by_table_and_column_linking_to_the_column() -> None:
+    # Given in another order than the report's, of tables and of columns.
+    given = {
+        "tel_no": ColumnOverride(notes=(Note(NoteKind.IMPORTANT, "Ask the team."),)),
+        "eml_adr": ColumnOverride(
+            notes=(
+                Note(NoteKind.QUESTION, "Why <empty>?"),
+                Note(NoteKind.REMARK, "As ap_tel_no."),
+                Note(NoteKind.CLEARED, "A fax."),
+                Note(NoteKind.IMPORTANT, "Personal."),
+            )
+        ),
+    }
+    noted = ColumnOverride(notes=(Note(NoteKind.QUESTION, "Why none?"),))
+    overrides = Overrides(
+        tables={
+            "empty": TableOverride(columns={"x": noted}),
+            "cust": TableOverride(columns={**_MARKED, **given}),
+        }
+    )
+    page = _page(overrides)
+    assert (
+        '<section id="open-points"> <h2>Open points</h2> <ul class="open-points">'
+        ' <li class="note question"> <a class="original" href="#column-cust-eml_adr">'
+        "cust.eml_adr</a> Why &lt;empty&gt;? </li>"
+        ' <li class="note important"> <a class="original" href="#column-cust-eml_adr">'
+        "cust.eml_adr</a> Personal. </li>"
+        ' <li class="note important"> <a class="original" href="#column-cust-tel_no">'
+        "cust.tel_no</a> Ask the team. </li>"
+        ' <li class="note question"> <a class="original" href="#column-empty-x">'
+        "empty.x</a> Why none? </li> </ul> </section>"
+    ) in page, "in the order of the report, of the open kinds alone"
+    assert page.index('id="open-points"') < page.index('id="table-cust"'), "before the tables"
+    assert '<a href="#open-points">Open points</a>' in page
+    assert '<tr id="column-cust-eml_adr">' in page, "what a point links to"
+
+
+def test_a_report_of_no_open_points_lists_none() -> None:
+    cleared = ColumnOverride(notes=(Note(NoteKind.CLEARED, "A fax."), Note(NoteKind.REMARK, "As.")))
+    page = _page(_overrides({"tel_no": cleared}))
+    assert 'id="open-points"' not in page
+    assert 'href="#open-points"' not in page, "nor a link to them"
+
+
 def _figures(*tables: Table) -> list[str]:
     """The diagrams of a report of `tables`, as they appear in it."""
     profile = replace(_PROFILE, tables=tables)

@@ -157,6 +157,16 @@ th {
     font-weight: normal;
 }
 
+/* The open points, one a line, each its table and column first, linking to it. */
+.open-points {
+    padding: 0;
+    list-style: none;
+}
+
+.open-points a {
+    color: var(--text);
+}
+
 .sensitivity {
     color: var(--accent);
     font-weight: bold;
