@@ -25,6 +25,8 @@ from data_profiler.profile import (
     Findings,
     Lengths,
     Match,
+    Note,
+    NoteKind,
     PrimaryKey,
     Profile,
     Range,
@@ -320,6 +322,22 @@ def test_a_column_that_refers_shows_the_key_it_refers_to_below_its_description()
     assert page.count('<span class="refers">') == 2, (
         "not of a column of reference candidates alone, nor of one of none"
     )
+
+
+def test_the_notes_of_a_column_follow_its_description_each_of_its_kind() -> None:
+    notes = (
+        Note(NoteKind.QUESTION, "Why <empty>?"),
+        Note(NoteKind.IMPORTANT, "Ask the team."),
+        Note(NoteKind.CLEARED, "A fax."),
+        Note(NoteKind.REMARK, "As ap_tel_no."),
+    )
+    page = _page(_overrides({"eml_adr": ColumnOverride(notes=notes)}))
+    assert (
+        '<td class="description">\u2013<p class="note question">Why &lt;empty&gt;?</p>'
+        '<p class="note important">Ask the team.</p><p class="note cleared">A fax.</p>'
+        '<p class="note remark">As ap_tel_no.</p></td>'
+    ) in page, "in their order, escaped, without their prefixes"
+    assert page.count('<p class="note') == 4, "of no other column"
 
 
 def _figures(*tables: Table) -> list[str]:

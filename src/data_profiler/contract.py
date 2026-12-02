@@ -4,27 +4,27 @@ A `Contract` writes the profile, the overrides laid over it, as one document of 
 3.2.0, `contract.odcs.yaml`: what the project gives of the contract - its identifier, version, name,
 domain and tenant -, the status `draft`, the description of the database the overrides give as its
 purpose, the server of the environment, and a schema object of each table and a property of each
-column, under their original names, their harmonized names as their business names.
-
-The contract is an inventory of what was observed, which experts are to extend and rework into what
-is binding: what holds of every row of the profile is written as a rule - a column of no nulls is
-required, and has none of the sentinels given of it that were not found, a key of one column is
-unique, a key of two has no duplicates, the values of an enumeration are those it takes, a semantic
-type every value of a column of texts matches gives the pattern of its detector, of which none is
-invalid, spaces at either end aside as the database matched it, and the lengths and the range of the
-values are their bounds -, each taking the sentinels found as values, which they are counted
-without, so that the contract holds of the rows it was observed of; but nothing counted is: no
-number of rows, no share of nulls, no coverage of a reference. The sentinels found of a column are
-named as such, in its custom property `sentinels`, so that the experts see which of its values to
-forbid; the sentinels of the tool, neither given nor found, are in the contract nowhere, as they are
-what the tool looks for, and say nothing of a column. A column the overrides exclude from the target
-data model keeps its property and its rules, as the contract describes the source, and is named as
-excluded in its custom property `excluded`. The references are relationships of the columns to their
-keys, but those of a column of lists, which refers by the values of its lists; the reference
-candidates, of which none is preferred, the column groups, the column dependencies and the entities
-are left out. A column of lists is written as one of its texts. What the profile withholds of a
-column of a sensitivity - its range and its values - the contract does not hold either: it holds
-what the profile holds, and nothing of the workspace.
+column, under their original names, their harmonized names as their business names. The contract is
+an inventory of what was observed, which experts are to extend and rework into what is binding: what
+holds of every row of the profile is written as a rule - a column of no nulls is required, and has
+none of the sentinels given of it that were not found, a key of one column is unique, a key of two
+has no duplicates, the values of an enumeration are those it takes, a semantic type every value of a
+column of texts matches gives the pattern of its detector, of which none is invalid, spaces at
+either end aside as the database matched it, and the lengths and the range of the values are their
+bounds -, each taking the sentinels found as values, which they are counted without, so that the
+contract holds of the rows it was observed of; but nothing counted is: no number of rows, no share
+of nulls, no coverage of a reference. The sentinels found of a column are named as such, in its
+custom property `sentinels`, so that the experts see which of its values to forbid; the sentinels of
+the tool, neither given nor found, are in the contract nowhere, as they are what the tool looks for,
+and say nothing of a column. A column the overrides exclude from the target data model keeps its
+property and its rules, as the contract describes the source, and is named as excluded in its custom
+property `excluded`. The references are relationships of the columns to their keys, but those of a
+column of lists, which refers by the values of its lists; the reference candidates, of which none is
+preferred, the column groups, the column dependencies, the entities and the notes of the columns,
+which belong to the examination, not to the source, are left out. A column of lists is written as
+one of its texts. What the profile withholds of a column of a sensitivity - its range and its
+values - the contract does not hold either: it holds what the profile holds, and nothing of the
+workspace.
 """
 
 import math

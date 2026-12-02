@@ -301,7 +301,8 @@ from the profile.
     and the description of a table or column, the sensitivity and the sentinels of a column and
     whether it is an enumeration, the separator of lists of a table or column, or none, the primary
     key of a table, the reference of a column, or none, a column that determines no other, whatever
-    is found, a column excluded from the target data model, and the discriminator of a table, with
+    is found, a column excluded from the target data model, the notes of a column - findings and
+    questions to be cleared with the team of its system -, and the discriminator of a table, with
     the values, the name and the description of its entities, or none. What it gives is taken as
     given by the stage whose work it is, and counts once that stage runs again. A name given comes
     before the one composed from the reading, so that it resolves a collision of harmonized names,
@@ -392,9 +393,10 @@ from the profile.
     reference candidates and the references to it, with a diagram of the tables connected to it, its
     column groups and column dependencies, the harmonized names and readings of the tables and
     columns, the descriptions of the columns, each with the key its column refers to, where it
-    refers to one, the columns excluded from the target data model marked as such, the entities of a
-    table by the share of their rows each column is filled in, with the names and descriptions given
-    of them, and the concepts proposed told apart from those given. The template `odcs` writes it as
+    refers to one, and the notes given of it, each in the colour and after the icon of its kind, the
+    columns excluded from the target data model marked as such, the entities of a table by the share
+    of their rows each column is filled in, with the names and descriptions given of them, and the
+    concepts proposed told apart from those given. The template `odcs` writes it as
     a data contract of ODCS, a draft of what the project gives of it - its identifier, version,
     name, domain and tenant -, the description of the database given as its purpose, and the server
     of the environment: an inventory of what was observed, which experts are to make binding, each
@@ -404,8 +406,8 @@ from the profile.
     enumeration and the lengths and the range of the values are their bounds, a semantic type every
     value matches gives its pattern, each taking the sentinels found as values -, the sentinels
     found named as such, the columns excluded named so, the references as relationships; nothing
-    counted, no number of rows, no share, no coverage, and no sentinel of the tool that was neither
-    given nor found.
+    counted, no number of rows, no share, no coverage, no sentinel of the tool that was neither
+    given nor found, and no note of a column.
 
 ## Principles
 

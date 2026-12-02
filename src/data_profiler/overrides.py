@@ -23,8 +23,8 @@ sensitive. `relate` takes the references given, by `Overrides.references`, refus
 anything. The stages that read the profile - `describe` and `export` - lay the overrides over it
 whole, by `Overrides.laid_over`: the concepts given before those proposed, the references given
 refused as `relate` refuses them, then each table laid over as `scan` lays it, then read, named,
-described and its columns excluded as given, by `TableOverride.described_laid_over`, then disclosed
-again, so that a mark given after a scan withholds the values without a scan again;
+described, its columns excluded and noted as given, by `TableOverride.described_laid_over`, then
+disclosed again, so that a mark given after a scan withholds the values without a scan again;
 `Overrides.warn_unused` warns of what is given that the profile does not take. `describe` shows the
 language model the description given of the database, `Overrides.description`, and `export` tells
 the concepts given apart from those proposed by `Overrides.glossary`. `adopt` writes to the
@@ -57,6 +57,7 @@ from data_profiler.profile import (
     PrimaryKey,
     Profile,
     Table,
+    WrittenNote,
 )
 from data_profiler.source import Dialect
 
@@ -120,6 +121,9 @@ class ColumnOverride:
             is not given.
         excluded: True where it is to be left out of the target data model - redundant in the
             source system -, though profiled and exported as any other column, marked as excluded.
+        notes: Findings or questions to be cleared with the team of its system, each a text that
+            begins with the prefix of its kind - `(!)` important, `(?)` an open question, `(/)`
+            cleared - or is a remark, of none; shown by the report at its description.
     """
 
     sensitivity: Sensitivity | None = None
@@ -132,6 +136,7 @@ class ColumnOverride:
     reference: GivenReference = None
     determines: Literal[False] | None = None
     excluded: bool = False
+    notes: tuple[WrittenNote, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -293,7 +298,7 @@ class TableOverride:
     def described_laid_over(
         self, table: Table, vocabulary: Vocabulary, glossary: Glossary
     ) -> Table:
-        """`table`, its names read and named, it described and its columns excluded as given.
+        """`table`, its names read and named, it described, its columns excluded and noted as given.
 
         Args:
             table: The table.
@@ -303,9 +308,9 @@ class TableOverride:
         Returns:
             The table, each reading given in place of the one read, each name given as its
             `name_given`, each description given of a column in place of the one proposed, each
-            column given as excluded marked so, the description given of the table in place of
-            what it holds, and the name and the description given of each entity of its
-            discriminator, where it is the one given.
+            column given as excluded marked so, the notes given of each column, the description
+            given of the table in place of what it holds, and the name and the description given
+            of each entity of its discriminator, where it is the one given.
 
         Raises:
             OverridesError: A column is named that the table does not have, a reading is given that
@@ -347,6 +352,7 @@ class TableOverride:
                         column.description if override.description is None else override.description
                     ),
                     excluded=override.excluded,
+                    notes=override.notes,
                 )
             )
         reading = table.reading if self.reading is None else self.reading
@@ -770,11 +776,11 @@ class Overrides:
             readings they give of the names of its tables and columns in place of those read, the
             names they give as their `name_given`, the descriptions they give of its columns in
             place of those proposed, and of it and its tables in place of what they hold, the
-            columns they give as excluded marked so, the names and descriptions they give of the
-            entities of a discriminator as given, its columns marked with the sensitivity they
-            give, and only so, and without the values of those marked sensitive, with the
-            enumeration they give of each, and only so, and its tables without the column
-            dependencies of a column they give as determining none.
+            columns they give as excluded marked so, the notes they give of its columns, the
+            names and descriptions they give of the entities of a discriminator as given, its
+            columns marked with the sensitivity they give, and only so, and without the values of
+            those marked sensitive, with the enumeration they give of each, and only so, and its
+            tables without the column dependencies of a column they give as determining none.
 
         Raises:
             OverridesError: The overrides name a table or column the profile does not have, or
@@ -888,5 +894,5 @@ def _laid_over(given: Mapping[str, Concept], proposed: Mapping[str, Concept]) ->
     return concepts
 
 
-FORMAT: Final = Format(Overrides, Version(7, 9))
+FORMAT: Final = Format(Overrides, Version(7, 10))
 """The format of the overrides, its version raised as `documents` says."""

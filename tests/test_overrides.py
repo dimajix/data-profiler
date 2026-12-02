@@ -25,6 +25,8 @@ from data_profiler.profile import (
     Concept,
     Discriminator,
     Entity,
+    Note,
+    NoteKind,
     PrimaryKey,
     Profile,
     Range,
@@ -386,6 +388,15 @@ def test_a_column_given_as_excluded_is_marked_so_laid_over() -> None:
     (laid,) = Overrides(tables={"cntct": given}).laid_over(_PROFILE).tables
     assert [column.excluded for column in laid.columns] == [True, False]
     assert given.laid_over(table) == table, "not by a scan"
+
+
+def test_the_notes_given_of_a_column_are_laid_over_in_their_order() -> None:
+    (table,) = _PROFILE.tables
+    notes = (Note(NoteKind.QUESTION, "Why?"), Note(NoteKind.REMARK, "As in ap_frst_nm."))
+    given = TableOverride(columns={"frst_nm": ColumnOverride(notes=notes)})
+    (laid,) = Overrides(tables={"cntct": given}).laid_over(_PROFILE).tables
+    assert [column.notes for column in laid.columns] == [notes, ()]
+    assert given.agrees_with(table, None), "not counted anew for a note"
 
 
 def test_a_word_proposed_of_the_pieces_of_a_word_given_is_that_word() -> None:
@@ -798,6 +809,8 @@ def test_the_overrides_of_the_example_project_are_read() -> None:
     marked = overrides.tables["cntct"].columns["frst_nm"]
     assert marked == ColumnOverride(sensitivity=Sensitivity.PERSONAL)
     assert overrides.tables["ord"].sentinels == {"dlvr_pst_cd": ("", "00000")}
+    (question, cleared) = overrides.tables["ord"].columns["dlvr_pst_cd"].notes
+    assert (question.kind, cleared.kind) == (NoteKind.QUESTION, NoteKind.CLEARED)
     assert overrides.tables["ord_itm"].determining_none == {"prodgrp_nm"}
     assert overrides.tables["cust"].columns["cust_ap_id"].name == "contact_person_id"
     assert overrides.description is not None, "what the database holds"
@@ -852,6 +865,56 @@ def test_a_concept_is_given_without_abbreviations_and_description(tmp_path: Path
     assert overrides.glossary == {"name": Concept()}
     laid = overrides.laid_over(_PROFILE)
     assert laid.glossary["name"] == Concept(), "though no name has its word"
+
+
+def test_a_note_is_of_the_kind_whose_prefix_it_begins_with_else_a_remark(tmp_path: Path) -> None:
+    path = tmp_path / "overrides.yml"
+    path.write_text(
+        "format: '7.10'\n"
+        "tables:\n"
+        "  cntct:\n"
+        "    columns:\n"
+        "      frst_nm:\n"
+        "        notes:\n"
+        "          - '(!) Holds the last name, in 3% of rows: ask.'\n"
+        "          - '(?)Why empty?'\n"
+        "          - '(/) Cleared: a fax.'\n"
+        "          - '(x) No prefix of a kind.'\n"
+        "          - 'Written, as in ap_frst_nm.'\n"
+        "          - '(?)'\n"
+        "          - ' (?) Why, of a space first?'\n",
+        encoding="utf-8",
+    )
+    assert Overrides.read([path]).tables["cntct"].columns["frst_nm"].notes == (
+        Note(NoteKind.IMPORTANT, "Holds the last name, in 3% of rows: ask."),
+        Note(NoteKind.QUESTION, "Why empty?"),
+        Note(NoteKind.CLEARED, "Cleared: a fax."),
+        Note(NoteKind.REMARK, "(x) No prefix of a kind."),
+        Note(NoteKind.REMARK, "Written, as in ap_frst_nm."),
+        Note(NoteKind.QUESTION, ""),
+        Note(NoteKind.QUESTION, "Why, of a space first?"),
+    )
+
+
+def test_a_note_written_is_read_as_it_was(tmp_path: Path) -> None:
+    notes = tuple(Note(kind, "Why, then?") for kind in NoteKind)
+    given = Overrides(
+        tables={"cntct": TableOverride(columns={"frst_nm": ColumnOverride(notes=notes)})}
+    )
+    path = tmp_path / "overrides.yml"
+    FORMAT.write(path, given)
+    assert "- (?) Why, then?\n" in path.read_text(encoding="utf-8"), "its prefix first"
+    assert Overrides.read([path]) == given
+
+
+def test_a_note_of_no_text_is_refused_naming_it(tmp_path: Path) -> None:
+    path = tmp_path / "overrides.yml"
+    path.write_text(
+        "format: '7.10'\ntables:\n  cntct:\n    columns:\n      frst_nm: {notes: [12]}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(OverridesError, match=r"frst_nm\.notes\.0: 12 is no text"):
+        Overrides.read([path])
 
 
 def test_a_table_is_given_a_separator_of_lists_and_refused_one_that_cannot_be(

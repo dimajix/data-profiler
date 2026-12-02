@@ -108,7 +108,10 @@ refers to <span class="original">{{ reference.table }}.{{ reference.key }}</span
         <td class="description">
           {{- column.description or "–" }}
           {%- set reference = table.reference(column.name) %}
-          {%- if reference %}<span class="refers">{{ refers(reference) }}</span>{% endif -%}
+          {%- if reference %}<span class="refers">{{ refers(reference) }}</span>{% endif %}
+          {%- for note in column.notes -%}
+          <p class="note {{ note.kind.name | lower }}">{{ note.text }}</p>
+          {%- endfor -%}
         </td>
         <td class="type">
           {{ column.type }}

@@ -1,6 +1,6 @@
 # What is given by hand of the profiles of the example project, the same for all its environments;
 # docs/PROJECT.md describes each kind of override, and when it counts.
-format: "7.9"
+format: "7.10"
 # What the database holds: the language model is shown it with every question.
 description: >-
   The CRM of a wholesaler of office supplies: its customers, mostly companies, their contacts and
@@ -64,7 +64,13 @@ tables:
       # target data model.
       cust_nm: {excluded: true}
       # Postal codes of a delivery: empty where none is given; zeros, where a system writes them.
-      dlvr_pst_cd: {sentinels: ["", "00000"]}
+      # What is to be cleared of them with the team of the CRM, by the prefix of its kind: an open
+      # question, and one cleared.
+      dlvr_pst_cd:
+        sentinels: ["", "00000"]
+        notes:
+          - "(?) Which system writes the zeros, and does it still?"
+          - "(/) Empty where the order is delivered to the address of the customer."
   ord_itm:
     name: order_item
     description: The positions of an order, one product each, with its quantity and price.
