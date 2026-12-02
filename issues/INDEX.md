@@ -96,6 +96,7 @@ issues are kept is described in [README.md](README.md); those open or in progres
 | [69](69-columns-excluded-from-the-target-model.md) | done | Nothing can be given by hand to mark a column as one that is not to appear in the target data model - one redundant in the source system -, so that the report and the data contract show it like any other column, and a person reading them cannot tell the columns deliberately left out from those to be taken over. |
 | [70](70-the-reference-of-a-column-at-the-column-in-the-report.md) | done | The report shows which table and key a column refers to only in the table of references below the columns, so that a person reading a column has to look it up there to see that it is a foreign key and what it refers to. |
 | [71](71-notes-on-columns-in-the-report.md) | done | Nothing can be given by hand to note of a column a finding or a question to be cleared with the team of the system examined, so that the points to be discussed are kept apart from the report, and a person reading it cannot see at a column what is still open about it, what is important and what was cleared. |
+| [72](72-the-open-points-at-the-top-of-the-report.md) | open | The notes of the columns that are still to be discussed - the important remarks and the open questions - are shown only at their columns, so that a person preparing a meeting with the team of the system examined has to read every table of the report to find them. |
 
 ## Command line
 
