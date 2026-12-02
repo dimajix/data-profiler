@@ -1,1 +1,2 @@
 IMAGE=klause:python
+MOUNTS=~/.local/share/uv
