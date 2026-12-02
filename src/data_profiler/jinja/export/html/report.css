@@ -11,6 +11,10 @@
     --one-value: #f4f1ea;
     --excluded: #e6edf7;
     --accent: #8a1c1c;
+    --remark: #1f5fa8;
+    --important: #b3261e;
+    --question: #b35c00;
+    --cleared: #2e7d32;
 }
 
 body {
@@ -108,6 +112,49 @@ th {
 
 .excluded-mark {
     color: var(--muted);
+}
+
+/* A note of a column, in the colour of its kind, after an icon of it; one cleared, muted. */
+.note {
+    margin: 4px 0 0;
+    color: var(--note);
+    font-weight: 600;
+}
+
+.note::before {
+    display: inline-block;
+    width: 1.4em;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--note);
+    color: #ffffff;
+    font-size: 0.85em;
+    line-height: 1.4em;
+    text-align: center;
+    content: var(--icon);
+    print-color-adjust: exact;
+}
+
+.note.remark {
+    --note: var(--remark);
+    --icon: "i";
+}
+
+.note.important {
+    --note: var(--important);
+    --icon: "!";
+}
+
+.note.question {
+    --note: var(--question);
+    --icon: "?";
+}
+
+.note.cleared {
+    --note: var(--cleared);
+    --icon: "\2713";
+    color: var(--muted);
+    font-weight: normal;
 }
 
 .sensitivity {

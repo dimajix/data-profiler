@@ -6,8 +6,9 @@ shows the profile with the overrides of the project laid over it: what the datab
 is given; each table, with the reading of its name, what it holds, where it is given, and with its
 columns - their original names, harmonized names, composed from their readings or given, readings,
 each term with the word of its concept, descriptions, each with the table and the key its column
-refers to, where it refers to one, types, statistics, the shares of their nulls and sentinels among
-them, those of no information, filled in no row, and those of one value, filled in every row by one,
+refers to, where it refers to one, and the notes the overrides give of it, each in the colour and
+after the icon of its kind, types, statistics, the shares of their nulls and sentinels among them,
+those of no information, filled in no row, and those of one value, filled in every row by one,
 marked as such, and those excluded from the target data model by the overrides marked before all,
 semantic types, sensitivity, the values of their enumerations, the first few of those of nothing but
 UUIDs, and each of their sentinels -, with its keys, the primary marked, and whether it is given, a

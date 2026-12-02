@@ -32,6 +32,8 @@ from data_profiler.profile import (
     Findings,
     Lengths,
     Match,
+    Note,
+    NoteKind,
     PrimaryKey,
     Profile,
     Range,
@@ -220,6 +222,13 @@ def test_a_column_excluded_keeps_its_rules_and_is_named_as_excluded() -> None:
     assert named["description"]
     assert excluded["required"] is True, "its rules as before"
     assert "customProperties" not in _property(contract, "nr"), "not excluded"
+
+
+def test_the_notes_of_a_column_are_not_in_the_contract() -> None:
+    noted = ColumnOverride(notes=(Note(NoteKind.QUESTION, "Why?"),))
+    overrides = Overrides(tables={"ord": TableOverride(columns={"nr": noted})})
+    contract = _contract(_profile(_column("nr")), overrides)
+    assert _property(contract, "nr") == _property(_contract(_profile(_column("nr"))), "nr")
 
 
 def test_the_keys_of_a_table_are_unique_and_its_primary_key_named_by_its_positions() -> None:

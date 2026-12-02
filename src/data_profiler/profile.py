@@ -6,7 +6,7 @@ match names its semantic type by its name, of a type of the tool or of the proje
 profile holds in the form `project.yml` gives them, so that it is read without its project. The
 separator of lists a column of lists holds is of the form `ListSeparator`, which `project.yml` and
 the overrides give it in as well, and the one the overrides give of a column of the form
-`GivenSeparator`.
+`GivenSeparator`. A note of a column, which the overrides give, is of the form `WrittenNote`.
 
 A profile is a directory of documents, written as YAML in the formats below, of one version, and
 read back by the same classes: `profile.yml` holds the profile but its tables, and `tables/` a file
@@ -51,7 +51,7 @@ from data_profiler.files import is_file_name
 
 _logger = logging.getLogger(__name__)
 
-VERSION: Final = Version(14, 8)
+VERSION: Final = Version(14, 9)
 """The version of the formats of both files of a profile, raised as `documents` says.
 
 A change to the files the classes below are written to is incompatible as well. A profile of
@@ -189,6 +189,53 @@ type _Named = Annotated[
     PlainValidator(_semantic_type, json_schema_input_type=str),
     PlainSerializer(lambda kind: kind.name),
 ]
+
+
+class NoteKind(Enum):
+    """The kind of a note: the prefix its text begins with in a document, none of a remark."""
+
+    REMARK = ""
+    """A remark, written without a prefix."""
+    IMPORTANT = "(!)"
+    """An important remark."""
+    QUESTION = "(?)"
+    """A question open, to be cleared."""
+    CLEARED = "(/)"
+    """A remark or a question cleared."""
+
+
+@dataclass(frozen=True)
+class Note:
+    """A note of a column: a finding or a question to be cleared with the team of its system.
+
+    Attributes:
+        kind: Its kind.
+        text: Its text, without the prefix of its kind.
+    """
+
+    kind: NoteKind
+    text: str
+
+    def __str__(self) -> str:
+        """The note as a document writes it: the prefix of its kind, then its text."""
+        return f"{self.kind.value} {self.text}" if self.kind.value else self.text
+
+
+def _note(value: object) -> Note:
+    """The note written as `value`: of the kind whose prefix it begins with, else a remark."""
+    if not isinstance(value, str):
+        raise PydanticCustomError("note", "{value} is no text", {"value": repr(value)})
+    text = value.lstrip()
+    kind = next(
+        (kind for kind in NoteKind if kind.value and text.startswith(kind.value)), NoteKind.REMARK
+    )
+    return Note(kind, text.removeprefix(kind.value).lstrip())
+
+
+type WrittenNote = Annotated[
+    Note, PlainValidator(_note, json_schema_input_type=str), PlainSerializer(str)
+]
+"""A note in a document: its text, begun by the prefix of its kind, `(?) Why…`, but a remark's."""
 
 
 @dataclass(frozen=True)
@@ -366,6 +413,8 @@ class Column:
             from its reading; None where none is given, and in a profile written.
         excluded: Whether it is to be left out of the target data model, given by hand, by an
             override; False where it is not given, and in a profile written.
+        notes: The notes of it given by hand, by an override, in their order; none where none
+            are given, and in a profile written.
     """
 
     name: str
@@ -384,6 +433,7 @@ class Column:
     description: str | None = None
     name_given: str | None = None
     excluded: bool = False
+    notes: tuple[WrittenNote, ...] = ()
 
     @property
     def left_aside(self) -> frozenset[str]:

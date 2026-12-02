@@ -1,6 +1,6 @@
 # 71 — Notes on columns in the report
 
-**Status:** open
+**Status:** done
 **Type:** feature
 **Priority:** medium
 **Area:** Export
@@ -92,3 +92,12 @@ table, is an issue of its own once the notes are used.
 ## History
 
 - **2026-12-02** — Opened at the request of the maintainer.
+- **2026-12-02** — Decided as recommended: a list of notes, the kind as the prefix of the text, and
+  the notes not in the data contract. Done so: `ColumnOverride.notes` and `Column.notes`, of the
+  form `WrittenNote`, read into a `Note` of a `NoteKind`, whose value is its prefix, spaces before
+  the prefix aside; laid over by `TableOverride.described_laid_over` and never written to the
+  profile, of the format 14.9, the overrides of the format 7.10. The report shows them below the
+  description and the reference of the column, each a paragraph in the colour of its kind after a
+  round icon drawn by the stylesheet, a cleared one muted. The module docs of `report` and
+  `contract`, `docs/ARCHITECTURE.md`, `docs/PROFILE.md`, `docs/PROJECT.md` with a recipe, and the
+  example project say so.
