@@ -99,7 +99,7 @@ given whole in one file.
 | the harmonized name of a table or column | `export` | at once; it comes before the name composed from the reading, and so resolves a collision of two names |
 | the description of the database, a table or a column | `describe`, which shows the first two to the language model with every question of them and asks for no column described, and `export` | at once |
 | a column excluded from the target data model, `excluded: true` | `export`, which shows it marked as excluded, with all that was found of it | at once; it takes part in no collision of harmonized names |
-| the notes of a column, each of its kind by its prefix | `export`, whose report shows them at the description of the column; the data contract does not | at once |
+| the notes of a column, each of its kind by its prefix | `export`, whose report shows them at the description of the column, and the open points - the important remarks and the questions - once more at its top; the data contract does not | at once |
 
 A scan resumed counts again the tables the overrides now give otherwise: the marks, the sentinels or
 the enumerations of their columns, a column that determines none, their primary keys or their
@@ -485,8 +485,11 @@ tables:
 What is to be cleared with the team of the system - a finding, a question - is noted at the column
 it is about, in the overrides, and the report shows it below the description of the column, in a
 colour of its kind after an icon of it. The prefix a note begins with gives its kind: `(!)` an
-important remark, red; `(?)` an open question, orange; `(/)` cleared, green, its text muted; a note
-of none is a remark, blue. The prefix is not shown, and changing it is all a question cleared needs.
+important remark, red; `(?)` a question, orange; `(/)` cleared, green, its text muted; a note of
+none is a remark, blue. The prefix is not shown, and changing it is all a question cleared needs.
+The open points - the important remarks and the questions, those still to be discussed - are listed
+once more at the top of the report, before the tables, each with its table and column, linking to
+it.
 The notes are written as a list of quoted texts, one a line: unquoted, a note of a colon followed by
 a space is read as a map, which is refused, and one in brackets ends at its first comma.
 
@@ -829,7 +832,7 @@ What is given by hand of a column.
 | `reference` | [ReferenceOverride](#referenceoverride) or `false` | absent | The key it refers to, or False where it refers to none, whatever is found; None where it is not given. |
 | `determines` | `false` | absent | False where it determines no other column, whatever is found; None where it is not given. |
 | `excluded` | boolean | `false` | True where it is to be left out of the target data model - redundant in the source system -, though profiled and exported as any other column, marked as excluded. |
-| `notes` | list of text | empty | Findings or questions to be cleared with the team of its system, each a text that begins with the prefix of its kind - `(!)` important, `(?)` an open question, `(/)` cleared - or is a remark, of none; shown by the report at its description. |
+| `notes` | list of text | empty | Findings or questions to be cleared with the team of its system, each a text that begins with the prefix of its kind - `(!)` important, `(?)` a question, `(/)` cleared - or is a remark, of none; shown by the report at its description, the open points - the important and the questions - once more at its top. |
 
 #### DiscriminatorOverride
 

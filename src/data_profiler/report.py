@@ -3,7 +3,9 @@
 The document holds its styles inside, and no script, so that a browser shows it on its own and it
 can be sent and printed as it is; `Report`, the template, gives it as its file `report.html`. It
 shows the profile with the overrides of the project laid over it: what the database holds, where it
-is given; each table, with the reading of its name, what it holds, where it is given, and with its
+is given; the open points, each note of a kind still to be discussed - an important remark or a
+question - with the table and the column it is about, linking to the column, in the order of the
+report; each table, with the reading of its name, what it holds, where it is given, and with its
 columns - their original names, harmonized names, composed from their readings or given, readings,
 each term with the word of its concept, descriptions, each with the table and the key its column
 refers to, where it refers to one, and the notes the overrides give of it, each in the colour and
@@ -65,6 +67,13 @@ def _render(profile: Profile, overrides: Overrides) -> str:
     columns = [column for table in profile.tables for column in table.columns]
     return _JINJA.get_template("report.html").render(
         profile=profile,
+        open_points=[
+            (table, column, note)
+            for table in profile.tables
+            for column in table.columns
+            for note in column.notes
+            if note.kind.open
+        ],
         column_count=len(columns),
         sensitive_count=sum(1 for column in columns if column.sensitive),
         end=lambda value: "withheld" if value is None else value,

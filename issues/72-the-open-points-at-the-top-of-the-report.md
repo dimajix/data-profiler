@@ -1,6 +1,6 @@
 # 72 — The open points at the top of the report
 
-**Status:** open
+**Status:** done
 **Type:** feature
 **Priority:** medium
 **Area:** Export
@@ -59,3 +59,11 @@ the navigation gets a link to the list where there is one.
 ## History
 
 - **2026-12-02** — Opened at the request of the maintainer.
+- **2026-12-02** — Decided as recommended: the order of the report, the original names, a link to
+  the column. Done so: `NoteKind.open` names the open points, the important remarks and the
+  questions; the report lists them in a section of their own at the top of its main part, linked
+  from the navigation where there are any, each line in the classes of its kind, as at its column,
+  and linking to the first row of the column, `column-<table>-<column>`. The kind `(?)` is called a
+  question in the documents, no longer an open question, as the open points are of both kinds. The
+  module docs of `report`, the reference of `notes`, `docs/ARCHITECTURE.md` and `docs/PROJECT.md`
+  say so.
