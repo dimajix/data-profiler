@@ -1,6 +1,6 @@
 # 73 — More distinct values than rows
 
-**Status:** open
+**Status:** done
 **Type:** bug
 **Priority:** medium
 **Area:** Scan
@@ -56,3 +56,10 @@ database. That is why the counts are estimated, and why the exact counts of `key
 ## History
 
 - **2026-12-08** — Opened: a scan counted more distinct values of a column than its table has rows.
+- **2026-12-08** — Done. `statistics` keeps the distinct count of a column to the rows it is filled
+  in, by `Statistics.filled`, which `Table.filled` now asks as well; the report shows each distinct
+  count as an estimate, `≈`, by a function `estimated` of its template. The standard error the
+  dialect asks Trino for was half a percent, but Trino counts by a number of buckets rounded up to a
+  power of two, so that it counted with its least, 0.40625 percent: `Dialect.distinct_error` now
+  says so, which `keys` and `references` take their spread from. Exact counts of small tables and a
+  legend of the accuracy of the estimates went to [74](74-exact-distinct-counts-of-small-tables.md).

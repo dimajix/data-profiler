@@ -8,11 +8,14 @@ them those its type can hold, as the dialect tells, each counted apart, so that 
 a column has; what is counted of its values leaves them aside, but its nulls. A column whose values
 the database writes as no text - an array, a map, a binary - can hold none. The row the query
 returns is read along the same list of expressions it was built from, so that its form is known in
-this module alone. The range of a column is of values of the database, as the text the dialect reads
-them as; whether it goes into the profile, the module `disclosure` decides.
+this module alone. The number of distinct values is an estimate, which may exceed the true one: it
+is kept to the rows the column is filled in, the most the true one can be. The range of a column is
+of values of the database, as the text the dialect reads them as; whether it goes into the profile,
+the module `disclosure` decides.
 """
 
 from collections.abc import Collection, Iterable, Mapping
+from dataclasses import replace
 from itertools import chain
 
 from data_profiler.counts import counted
@@ -78,7 +81,7 @@ def count(
     for name, kind, counted_with, listed, groups in asked:
         counts, found, ranged, lengths = ([next(answers) for _ in group] for group in groups)
         statistics = _statistics(
-            counts, zip(listed, found, strict=True), ranged, lengths, f"{table}.{name}"
+            rows, counts, zip(listed, found, strict=True), ranged, lengths, f"{table}.{name}"
         )
         found_columns.append(
             Column(name=name, type=kind, statistics=statistics, sentinels=counted_with)
@@ -87,6 +90,7 @@ def count(
 
 
 def _statistics(
+    rows: int,
     counts: list[object],
     found: Iterable[tuple[str, object]],
     ranged: list[object],
@@ -97,13 +101,14 @@ def _statistics(
 
     A group that was not asked for, or that holds nulls only, as of a column of nulls, is None;
     `found` are the sentinels asked for, each with its rows, of which those of none are left out.
+    The distinct values are at most those of the `rows` of the table the column is filled in.
     """
     nulls, distinct = counts
-    rows = ((text, counted(number, where)) for text, number in found)
-    sentinels = sorted((Value(text, number) for text, number in rows if number), key=_most)
+    of_sentinels = ((text, counted(number, where)) for text, number in found)
+    sentinels = sorted((Value(text, number) for text, number in of_sentinels if number), key=_most)
     smallest, largest = ranged or (None, None)
     shortest, longest = lengths or (None, None)
-    return Statistics(
+    statistics = Statistics(
         nulls=counted(nulls, where),
         distinct=counted(distinct, where),
         lengths=None
@@ -112,6 +117,7 @@ def _statistics(
         range=None if smallest is None else Range(str(smallest), str(largest)),
         sentinels=tuple(sentinels),
     )
+    return replace(statistics, distinct=min(statistics.distinct, statistics.filled(rows)))
 
 
 def _most(value: Value) -> tuple[int, str]:

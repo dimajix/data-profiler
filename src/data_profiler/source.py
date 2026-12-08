@@ -150,9 +150,11 @@ _LOGICAL: Final = (
     (("array",), "array"),
 )
 
-# The standard error of the distinct values Trino counts: half a percent, against its default of
-# 2.3, so that keys and enumerations can be told by them, for about 64 KB of memory per column.
-_DISTINCT_ERROR: Final = 0.005
+# The standard error of the distinct values Trino counts: its least, 0.40625 percent, against its
+# default of 2.3, so that keys and enumerations can be told by them, for 64 KB of memory per column.
+# Trino counts by a number of buckets, 1.04 squared over the error squared rounded up to a power of
+# two, so that a larger error asked for may count with this one: half a percent did.
+_DISTINCT_ERROR: Final = 0.0040625
 
 PER_QUERY: Final = 10
 """The counts of a table, or the keys its values are looked up in, of one query at most.
@@ -906,7 +908,7 @@ class _TrinoDialect(Dialect):
         return f"count(DISTINCT CASE WHEN {first} IS NOT NULL THEN ROW({', '.join(values)}) END)"
 
     def distinct_error(self) -> float:
-        """The standard error of the distinct values `distinct` counts: half a percent."""
+        """The standard error of the distinct values `distinct` counts: 0.40625 percent."""
         return _DISTINCT_ERROR
 
     def smallest(self, values: str) -> str:

@@ -169,6 +169,7 @@ def test_a_report_shows_the_tables_and_their_columns() -> None:
     assert "2 sentinels" in page, "each of the sentinels"
     assert '<span class="value">(empty)</span> 40' in page, "the empty text shown"
     assert "<td> 1 … 2 </td>" in page, "the lengths of a text"
+    assert '<td class="number">\u2248 1,150</td>' in page, "the distinct values as an estimate"
     assert "email 98% / 99%" in page, "a match with its shares in the sample and on the table"
     assert '<td class="number">\u2013</td>' in page, "no share of nulls of a table without rows"
 
@@ -181,7 +182,7 @@ def test_a_report_shows_a_column_of_lists_with_its_separator() -> None:
 def test_a_report_shows_the_values_of_the_lists_of_a_column() -> None:
     items = Findings(Statistics(0, 6), matches=(Match(CURRENCY_CODE, 1.0, 1.0),))
     page = _page(profile=_with_first(list_separator=";", items=items))
-    assert "list of values by ;: 6 distinct" in page
+    assert "list of values by ;: \u2248 6 distinct" in page, "as an estimate"
     assert "currency-code 100% / 100%" in page, "its type, of the sample and of the table"
 
 
