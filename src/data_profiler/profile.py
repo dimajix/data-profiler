@@ -288,7 +288,8 @@ class Statistics:
 
     Attributes:
         nulls: The number of nulls.
-        distinct: The number of distinct values, approximate, as `approx_distinct` counts them.
+        distinct: The number of distinct values, approximate, as `approx_distinct` counts them, and
+            at most the rows the column is filled in, neither null nor a sentinel.
         lengths: The range of the lengths of the values, or None where none was counted: for a
             column that holds no text, or only nulls and sentinels.
         range: The range of the values, or None where none is known: for a column whose values
@@ -309,6 +310,19 @@ class Statistics:
     def sentinel_rows(self) -> int:
         """The number of the rows that hold a sentinel."""
         return sum(sentinel.rows for sentinel in self.sentinels)
+
+    def filled(self, rows: int) -> int:
+        """How many of `rows`, the rows of its table, the column is filled in.
+
+        A column is filled in a row where it holds a value, neither null nor a sentinel.
+
+        Args:
+            rows: The rows of its table.
+
+        Returns:
+            The number of the rows.
+        """
+        return rows - self.nulls - self.sentinel_rows
 
 
 @dataclass(frozen=True)
@@ -741,8 +755,7 @@ class Table:
         Raises:
             KeyError: The table has no column of the name, as `column` says.
         """
-        statistics = self.column(name).statistics
-        return self.rows - statistics.nulls - statistics.sentinel_rows
+        return self.column(name).statistics.filled(self.rows)
 
     @property
     def rows_of_no_entity(self) -> int | None:

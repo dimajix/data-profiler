@@ -188,6 +188,9 @@ from the profile.
 *   **Statistics** - what is counted of a column on the whole table: its nulls, each of its
     sentinels, the approximate number of its distinct values, the range of its values, the range
     of lengths of texts, the last three without the sentinels. The rows are counted once per table.
+    The number of distinct values is an estimate of the database, which may exceed the true one;
+    it is kept to the rows the column is filled in, the most the true one can be, and the report
+    marks it as an estimate.
 *   **Sentinel** - a value that stands for no value: an empty text, `NULL`, `N/A`, `-`, a day such
     as `9999-12-31`. It is of no semantic type, and left aside as a null is, but each is counted
     apart and named in the profile with its rows, whatever the sensitivity of its column, so that

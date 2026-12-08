@@ -373,7 +373,7 @@ What is counted of a column on the whole table, its sentinels aside but where co
 | Field | Type | Default | Description |
 |---|---|---|---|
 | `nulls` | integer | required | The number of nulls. |
-| `distinct` | integer | required | The number of distinct values, approximate, as `approx_distinct` counts them. |
+| `distinct` | integer | required | The number of distinct values, approximate, as `approx_distinct` counts them, and at most the rows the column is filled in, neither null nor a sentinel. |
 | `lengths` | [Lengths](#lengths) | absent | The range of the lengths of the values, or None where none was counted: for a column that holds no text, or only nulls and sentinels. |
 | `range` | [Range](#range) | absent | The range of the values, or None where none is known: for a column whose values have no order, that holds only nulls and sentinels, or that is of a sensitivity. |
 | `sentinels` | list of [Value](#value) | empty | The values that stand for no value found in the column, its sentinels, each with the rows that hold it, the most frequent first; none of a column whose values the database writes as no text. They are no values of the column, and shown whatever its sensitivity: the sentinels of the tool are fixed, those given are of the overrides. |

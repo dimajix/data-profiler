@@ -137,14 +137,14 @@ note {{ note.kind.name | lower }}
         <td class="type">
           {{ column.type }}
           {%- if column.list_separator %}, list of values by {{ column.list_separator }}
-          {%- if column.items %}: {{ "{:,}".format(column.items.statistics.distinct) }} distinct
+          {%- if column.items %}: {{ estimated(column.items.statistics.distinct) }} distinct
           {% for match in column.items.matches %}{{ matched(match) }}{% endfor %}
           {%- endif %}
           {%- endif %}
         </td>
         <td class="number">{{ share(statistics.nulls, table.rows) }}</td>
         <td class="number">{{ share(statistics.sentinel_rows, table.rows) }}</td>
-        <td class="number">{{ "{:,}".format(statistics.distinct) }}</td>
+        <td class="number">{{ estimated(statistics.distinct) }}</td>
         <td>
           {% if statistics.lengths %}
           {{ statistics.lengths.shortest }} … {{ statistics.lengths.longest }}

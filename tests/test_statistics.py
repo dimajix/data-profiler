@@ -71,6 +71,15 @@ def test_the_sentinels_given_of_a_column_are_counted_in_place_of_those_of_the_to
     assert counted["ord_id"].sentinels is None, "those of the tool"
 
 
+def test_the_distinct_values_of_a_column_are_at_most_the_rows_it_is_filled_in() -> None:
+    # The rows, and of `b` its nulls, its distinct values, the rows of `-1`, its range: of the ten
+    # rows, two null and one `-1`, so that it is filled in seven.
+    (column,) = count(_Counted("bigint", (10, 2, 9, 1, "7", "8")), "t", {"b": ("-1",)}).columns
+    assert column.statistics.distinct == 7, "an estimate above the rows it is filled in"
+    (column,) = count(_Counted("bigint", (10, 2, 5, 1, "7", "8")), "t", {"b": ("-1",)}).columns
+    assert column.statistics.distinct == 5, "an estimate below them, as it is"
+
+
 class _Counted(Source):
     """A schema of one table `t` of one column `b` of the type `kind`, which counts one row of it.
 

@@ -9,21 +9,22 @@ report; each table, with the reading of its name, what it holds, where it is giv
 columns - their original names, harmonized names, composed from their readings or given, readings,
 each term with the word of its concept, descriptions, each with the table and the key its column
 refers to, where it refers to one, and the notes the overrides give of it, each in the colour and
-after the icon of its kind, types, statistics, the shares of their nulls and sentinels among them,
-those of no information, filled in no row, and those of one value, filled in every row by one,
-marked as such, and those excluded from the target data model by the overrides marked before all,
-semantic types, sensitivity, the values of their enumerations, the first few of those of nothing but
-UUIDs, and each of their sentinels -, with its keys, the primary marked, and whether it is given, a
-table of the references of its columns, one to one or many to one, their coverage and whether they
-are given, the reference candidates of each column ranked, a table of the references of others to
-it, of the same, and a diagram of the tables connected to it by their original names, those by
-reference candidates alone dashed, the column groups of its columns filled together, its column
-dependencies, each determinant marked where it is a reference, the harmonized names two of its
-columns not excluded share, and its entities, by the share of their rows each column is filled in,
-with their names and descriptions, where they are given; and the glossary, each concept with its
-abbreviations and description, those proposed told apart from those given, and each term of no
-concept, as describe split the names, with where it appears. It renders what the profile holds, and
-nothing of the workspace: the values in it are those the profile may hold, which Jinja2 escapes.
+after the icon of its kind, types, statistics, the shares of their nulls and sentinels among them
+and their distinct values marked as the estimates they are, those of no information, filled in no
+row, and those of one value, filled in every row by one, marked as such, and those excluded from the
+target data model by the overrides marked before all, semantic types, sensitivity, the values of
+their enumerations, the first few of those of nothing but UUIDs, and each of their sentinels -, with
+its keys, the primary marked, and whether it is given, a table of the references of its columns, one
+to one or many to one, their coverage and whether they are given, the reference candidates of each
+column ranked, a table of the references of others to it, of the same, and a diagram of the tables
+connected to it by their original names, those by reference candidates alone dashed, the column
+groups of its columns filled together, its column dependencies, each determinant marked where it is
+a reference, the harmonized names two of its columns not excluded share, and its entities, by the
+share of their rows each column is filled in, with their names and descriptions, where they are
+given; and the glossary, each concept with its abbreviations and description, those proposed told
+apart from those given, and each term of no concept, as describe split the names, with where it
+appears. It renders what the profile holds, and nothing of the workspace: the values in it are those
+the profile may hold, which Jinja2 escapes.
 """
 
 from collections.abc import Iterable, Mapping
@@ -79,6 +80,8 @@ def _render(profile: Profile, overrides: Overrides) -> str:
         end=lambda value: "withheld" if value is None else value,
         # A share of no rows is none, written as a dash, as `report.html` writes what is not known.
         share=lambda count, rows: f"{count / rows:.0%}" if rows else "\u2013",
+        # A count of distinct values is an estimate of the database, unlike the counts beside it.
+        estimated=lambda count: f"\u2248 {count:,}",
         unknown=unknown(profile),
         given=overrides.glossary.keys(),
         places=_PLACES,
