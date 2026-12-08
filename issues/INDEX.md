@@ -41,6 +41,7 @@ issues are kept is described in [README.md](README.md); those open or in progres
 | [64](64-refuse-uncounted-refuses-more-than-its-name-says.md) | done | `TableOverride.refuse_uncounted` is named after the sentinels a table was not counted with, but refuses as well a column the table does not have, a primary key of no columns or of one twice, and since issue 63 a separator of lists of a column of a type that holds no texts, so that its name does not say what a reader finds in it. |
 | [65](65-whether-a-table-agrees-with-the-overrides-is-decided-in-two-places.md) | done | Whether a table a resumed run counted agrees with the overrides is decided by `TableOverride.agrees_with` and, for the separator of lists, by `lists.is_listed_with`, joined in `scan`, as the overrides of a table do not know the separator of the project, so that one question has two owners and a caller that has to know both. |
 | [73](73-more-distinct-values-than-rows.md) | open | The statistics of a column may count more distinct values than the table has rows, and the report shows that number as if it were exact. |
+| [74](74-exact-distinct-counts-of-small-tables.md) | open | The distinct values of every column are an estimate, also of a table small enough to count them exactly, and neither the profile nor the report tells how accurate the estimate is. |
 
 ## Relate
 

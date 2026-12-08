@@ -12,6 +12,12 @@ issue files by `issues/generate.sh`, like [INDEX.md](INDEX.md) - never edit it b
 | [73](73-more-distinct-values-than-rows.md) | open | medium | bug | The statistics of a column may count more distinct values than the table has rows, and the report shows that number as if it were exact. |
 | [19](19-names-of-tables-that-differ-in-case-alone.md) | open | low | bug | Two tables whose names differ in case alone, `Cust` and `cust`, get two files of the profile and of the workspace that are one file on a file system that ignores case, as those of Windows and macOS do. |
 
+## Scan
+
+| No. | Status | Priority | Type | Issue |
+|---|---|---|---|---|
+| [74](74-exact-distinct-counts-of-small-tables.md) | open | medium | feature | The distinct values of every column are an estimate, also of a table small enough to count them exactly, and neither the profile nor the report tells how accurate the estimate is. |
+
 ## Architecture
 
 | No. | Status | Priority | Type | Issue |
